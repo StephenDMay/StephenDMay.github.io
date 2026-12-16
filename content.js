@@ -12,7 +12,7 @@ window.CONTENT = {
     paragraphs: [
       "Six years in, I've worked on the backend and the front end, and I was promoted to Senior in 2026. This year I was picked to build the data foundation for the AI voice agent, which means the pipeline that feeds it Dell's product information and the connections that let it work with Dell's systems.",
       "Along the way I created an agentic development platform, and leadership asked me to be an AI Champion. I ran a self-led curriculum teaching developers how to build and work with AI, and it spread to 30+ engineers on 5+ teams and cut delivery cycles from two weeks to two or three days. It influenced Dell's company-wide Spec-Driven Development initiative, and I took what I learned and built Northstar, an open source harness for professional-grade software.",
-      "Outside work I'm building Riffle TCG with two friends. It's an agentic analytics and test partner for competitive Pokemon players, not a coaching platform, and it opens to a public beta in January.",
+      "Outside work I'm building Riffle TCG with two friends. It's an agentic analytics and test partner for competitive Pokemon players, and it opens to a public beta in January.",
     ],
   },
 
@@ -73,7 +73,7 @@ window.CONTENT = {
       name: "Riffle TCG",
       status: "shipping · public beta Jan 2027",
       statusColor: "green",
-      blurb: "An agentic analytics and test partner for competitive Pokemon TCG players, not a coaching platform. You ask questions in plain English, like what to play this weekend, and Riffle answers with real tournament data, pulling up deck lists, meta breakdowns and results right next to the chat. A deck builder and a saved deck box give it your list to reason about and test against the field, and there is a phone layout for the same app. Reviewing your own games from Pokemon TCG Live logs and what-if simulation are next. I'm the architect and product lead, building it with two friends: 320+ merged PRs in about ten months, all written by agents under my direction.",
+      blurb: "An agentic analytics and test partner for competitive Pokemon TCG players. You ask questions in plain English, like what to play this weekend, and Riffle answers with real tournament data, pulling up deck lists, meta breakdowns and results right next to the chat. A deck builder and a saved deck box give it your list to reason about and test against the field, and there is a phone layout for the same app. Reviewing your own games from Pokemon TCG Live logs and what-if simulation are next. I'm the architect and product lead, building it with two friends: 320+ merged PRs in about ten months, all written by agents under my direction.",
       tags: ["Go", "PostgreSQL", "React / TS", "Gemini"],
       links: [{ label: "riffletcg.app", href: "https://riffletcg.app" }],
     },
