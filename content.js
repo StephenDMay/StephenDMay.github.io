@@ -37,7 +37,7 @@ window.CONTENT = {
         "Team point of contact for the MyAccount launch on Dell.com, running the cross-org war room through release.",
         "Shipped AI micro moments on the tech specs comparison table and took them global across locales.",
         "Brought the team's accessibility compliance (WCAG 2.1) from 80% to 100%.",
-        "Built front end features and systems for Dell.com and internal Dell tooling alongside the backend work.",
+        "Built the customer-facing applications that help people buy servers on Dell.com, plus internal subscription management and sales tools, working across the stack from the backend services to the front end.",
         "Mentored two interns who went on to full-time roles.",
       ],
       tags: [".NET / C#", "Cassandra", "Kafka", "GraphQL", "Front end", "PCF"],
