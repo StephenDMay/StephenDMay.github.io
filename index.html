@@ -451,7 +451,7 @@
     function buildPages() {
       for (const [k, p] of Object.entries(PACKS)) {
         const page = $(k === "work" ? "#page-work" : "#page-off");
-        page.replaceChildren(h("h2", {}, h("span", {}, p.title), h("span", { id: "count-" + k })),
+        page.replaceChildren(h("h2", {}, h("span", {}, p.title)),
           h("div", { class: "slots" }, p.cards.map((c) => h("div", { class: "slot", "data-slot": c.id }, h("span", { class: "num" }, String(c.no).padStart(2, "0"))))));
       }
     }
@@ -471,7 +471,6 @@
       let have = 0;
       for (const [k, p] of Object.entries(PACKS)) {
         const got = p.cards.filter(isFilled).length; have += got;
-        const cnt = $("#count-" + k); if (cnt) cnt.textContent = `${got}/${p.cards.length}`;
         const ps = packsEl.querySelector(`[data-pack="${k}"]`); if (ps && opened[k] && !(st && st.key === k)) ps.remove();
       }
       const pending = Object.keys(PACKS).some((k) => !opened[k]);
