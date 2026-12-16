@@ -10,8 +10,8 @@ window.CONTENT = {
   about: {
     lede: "I build the systems behind Dell.com, and lately the AI sales agent that's now taking real customer calls.",
     paragraphs: [
-      "I started at Dell in 2020 through a bootcamp-to-contract program and spent my first years on the backend behind Dell.com. This year I was picked to build the data foundation for the AI voice agent, which means the pipeline that feeds it Dell's product information and the connections that let it work with Dell's systems.",
-      "Along the way I created an agentic development workflow and taught it across Dell. It spread to 30+ engineers on 5+ teams with no mandate and cut delivery cycles from two weeks to two or three days. Dell has since rolled out its own company-wide platform, and I've kept developing my version in the open as Northstar.",
+      "I started at Dell in 2020 through a bootcamp-to-contract program and have built systems for Dell.com and internal Dell tooling since, across the backend and the front end. This year I was picked to build the data foundation for the AI voice agent, which means the pipeline that feeds it Dell's product information and the connections that let it work with Dell's systems.",
+      "Along the way I created an agentic development platform, and leadership asked me to be an AI Champion. I ran a self-led curriculum teaching developers how to build and work with AI, and it spread to 30+ engineers on 5+ teams and cut delivery cycles from two weeks to two or three days. It influenced Dell's company-wide Spec-Driven Development initiative, and I took what I learned and built Northstar, an open source harness for professional-grade software.",
       "Outside work I'm building Riffle TCG with two friends, a coaching platform for competitive Pokemon players that opens to a public beta in January.",
     ],
   },
@@ -23,23 +23,24 @@ window.CONTENT = {
       org: "Dell Technologies · Senior Software Engineer",
       points: [
         "Selected to build the data foundation for an AI sales voice agent that's now live and taking real customer calls. I built the pipeline that gathers Dell product information and turns it into something the agent can answer from, plus the connections that let it work with Dell's systems.",
-        "Created an agentic development workflow that spread to 30+ engineers across 5+ teams with no mandate, taking delivery cycles from two weeks to two or three days.",
-        "Ran a 9-session recorded curriculum that grew from team demos to 30+ attendees across global offices.",
+        "Created an agentic development platform and was asked by leadership to be an AI Champion. It spread to 30+ engineers across 5+ teams, taking delivery cycles from two weeks to two or three days.",
+        "Ran a self-led curriculum of 9+ recorded sessions teaching developers to build and work with AI, which grew from team demos to 30+ attendees across global offices.",
       ],
       tags: ["AI voice agent", "Python", "Neo4j", "MCP", "Claude Code"],
     },
     {
       when: "2020 to now",
-      role: "Production Backend, Dell.com",
+      role: "Production Engineering, Dell.com and internal tools",
       org: "Dell Technologies · Software Engineer 2, promoted to Senior in 2026",
       points: [
         "Led the API v2 migration to a GraphQL-backed architecture and folded five Kafka handlers into one.",
         "Team point of contact for the MyAccount launch on Dell.com, running the cross-org war room through release.",
         "Shipped AI micro moments on the tech specs comparison table and took them global across locales.",
         "Brought the team's accessibility compliance (WCAG 2.1) from 80% to 100%.",
+        "Built front end features and systems for Dell.com and internal Dell tooling alongside the backend work.",
         "Mentored two interns who went on to full-time roles.",
       ],
-      tags: [".NET / C#", "Cassandra", "Kafka", "GraphQL", "PCF"],
+      tags: [".NET / C#", "Cassandra", "Kafka", "GraphQL", "Front end", "PCF"],
     },
     {
       when: "2020",
@@ -80,7 +81,7 @@ window.CONTENT = {
       name: "Northstar",
       status: "open source",
       statusColor: "aqua",
-      blurb: "An open source harness for building software with an AI coding assistant: a set of Claude Code skills that take a feature from product vision to a merged pull request. Each step, from the written plan and small spec to the code, review, tests and PR, waits for my approval before the next one starts. The part that matters most is the decisions log. Important choices get written down in a short file the AI reads before it touches any code, and it flags anything that contradicts them. An early version of it spread to 30+ engineers at Dell, and it grew up while I built Riffle with two co-builders.",
+      blurb: "I created an agentic development platform at Dell, and leadership asked me to be an AI Champion. I started a self-led curriculum of 9+ sessions teaching developers how to build and work with AI, and that system went on to influence what became Dell's company-wide Spec-Driven Development initiative. I took what I learned from that and built Northstar, an open source agentic harness for developing professional-grade software. It is a set of Claude Code skills that takes a feature from product vision to a merged pull request, with each step waiting on my approval, plus a decisions log the AI reads before it touches any code so it stays consistent as the project grows.",
       pipeline: true,
       tags: ["Claude Code", "Agent skills", "Codex"],
       links: [{ label: "github", href: "https://github.com/StephenDMay/northstar" }],
