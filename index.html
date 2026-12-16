@@ -390,9 +390,9 @@
         tags: [".NET / C#", "Cassandra", "Kafka", "Front end"], flavor: "Where reliability gets real.",
         detail: () => [...bullets("Dell.com", dellRole.points, dellRole.when + " · " + dellRole.org), tagsEl(dellRole.tags)] },
       { id: "toolbox", name: "Toolbox", type: "Skills", art: "toolbox", color: "blue", rarity: "common",
-        moves: [M("Backend", "C# / .NET, Kafka, Cassandra, GraphQL", ""), M("AI and agents", "Claude Code, MCP, Python, Neo4j", ""), M("Front end and tools", "TypeScript, Go, Linux, Neovim", "")],
+        moves: [M("Skills", "C# / .NET, Kafka, Cassandra, GraphQL, Python, Go, Angular, React", ""), M("AI", "Harnesses, MCP, Claude Code, orchestration, agent fleets, RAG", ""), M("Tools", "Herdr, Omarchy, Linux, Terminal", "")],
         tags: ["Daily drivers"], flavor: "Pick the right one for the job.",
-        detail: () => [h("h3", {}, "Toolbox"), [["Backend", ["C# / .NET", "Kafka", "Cassandra", "GraphQL"]], ["AI and agents", ["Claude Code", "MCP", "Python", "Neo4j"]], ["Front end and tools", ["TypeScript", "Go", "Linux", "Neovim"]]]
+        detail: () => [h("h3", {}, "Toolbox"), [["Skills", ["C# / .NET", "Kafka", "Cassandra", "GraphQL", "Python", "Go", "Angular", "React"]], ["AI", ["Harnesses", "MCP", "Claude Code", "Orchestration", "Agent fleets", "RAG"]], ["Tools", ["Herdr", "Omarchy", "Linux", "Terminal"]]]
           .map(([n, a]) => h("div", {}, h("div", { class: "muted", style: "margin-top:10px" }, n), a.map((s) => h("span", { class: "chip" }, s))))] },
       { id: "contact", name: "Say Hi", type: "Contact", art: "contact", color: "yellow", rarity: "common",
         moves: [M("Email", "The fastest way to reach me", "→"), M("LinkedIn", "linkedin.com/in/stephendmay", "→"), M("GitHub", "github.com/StephenDMay", "→")],
