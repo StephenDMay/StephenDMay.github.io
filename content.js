@@ -103,9 +103,34 @@ window.CONTENT = {
         "Working with AI early on in 2025, it was clear to me that a shift was happening and the barrier to technology was lowering. My initial love for Claude Code in the terminal led me to Linux, which feels like the OS that was built for the agentic era.",
         "Behind Linux is the philosophy that you own the software, and it has shaped my relationship with tech as a whole. I use Omarchy as my daily driver, and it has amplified my productivity and creativity. You can see that philosophy in a lot of the other cards in this section too.",
       ] },
-    { name: "Hardware", line: "Building and tuning my own machines.", color: "orange" },
-    { name: "Networking", line: "My newest rabbit hole, mostly through my home lab.", color: "aqua", isNew: true },
-    { name: "Tinkering", line: "If it can be taken apart or scripted, I'm in.", color: "yellow" },
+    { name: "Hardware", line: "AI pulled me deeper into how computers work, not further away from it.", color: "orange",
+      story: [
+        "Many people say AI abstracts us away from the inner workings of technology. I found the opposite to be true. AI has revived my interest in hardware and is pushing me deeper into understanding how computers actually work. Hardware, tinkering and building a home network so I can use AI in my own personal way are all starting to converge.",
+        "Linux let me work with hardware more directly, and now I have a growing appetite to choose and use new and old hardware alike. The possibilities are endless when you pair an agent with something like a Raspberry Pi.",
+      ],
+      points: [
+        "Choosing and using new and old hardware, from my main rig to laptops and a Steam Deck.",
+        "Running Linux across my machines so I can work with the hardware directly.",
+      ] },
+    { name: "Networking", line: "Every Linux device I own is reachable by Claude over SSH.", color: "aqua", isNew: true,
+      story: [
+        "Networking is my newest rabbit hole. I've connected all of my Linux devices so Claude can reach them over SSH, which means I can diagnose any of them straight from my main rig.",
+      ],
+      points: [
+        "Diagnosing every Linux device I own from my main rig, over SSH.",
+        "Getting games running on my Steam Deck and gaming laptop, with a Steam troubleshooting skill that handles Proton and launcher problems.",
+        "Sharing my Omarchy customizations across all of my systems with Syncthing.",
+        "Rebuilding my home network so all of it runs on gear I own and control.",
+      ] },
+    { name: "Tinkering", line: "If it can be taken apart or scripted, I'm in.", color: "yellow",
+      story: [
+        "Tinkering is where hardware, Linux and AI come together. I like building small things that make my setup mine, and now an agent can help me build them faster.",
+      ],
+      points: [
+        "deckctl, a script I wrote that switches my monitor's inputs from a Stream Deck.",
+        "Hearth, a custom UI addon I'm building for World of Warcraft.",
+        "Omarchy customizations tuned and synced across my machines.",
+      ] },
     { name: "Practical software", line: "I like tools that do one useful thing well.", color: "blue" },
     { name: "Practical AI", line: "AI that does real work for real people, not demos.", color: "purple" },
     { name: "Self-sustainability", line: "Growing, fixing and making things myself when I can.", color: "green" },
