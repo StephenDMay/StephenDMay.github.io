@@ -177,7 +177,10 @@
     @keyframes enter { from { transform: translateY(40px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
     .cardwrap.glow { box-shadow: 0 0 70px 8px rgba(255,205,110,.4); }
     .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
-    .hint { font-size: 12px; color: #b9a98a; text-align: center; min-height: 18px; }
+    .hint { font-size: 13px; letter-spacing: .06em; color: #f0dca4; text-align: center; min-height: 24px; padding: 3px 14px; border-radius: 999px; background: rgba(20,14,10,.7); opacity: 0; transition: opacity .25s; }
+    .hint.on { opacity: 1; animation: pulse 2s ease-in-out infinite; }
+    .skip { border: 0; background: none; color: #b9a98a; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
+    .skip:hover { color: var(--gold); }
     .dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); } .dots i.on { background: var(--gold); }
     .stagebox { min-height: min(480px, calc(100vh - 230px)); display: grid; place-items: center; }
 
@@ -203,9 +206,10 @@
       .closed .half.r { border-radius: 16px; }
       .rings { display: none; }
       .cover, .cb, .cf { border-radius: 16px; }
-      .opened .cover { transform: none; opacity: 0; transition: opacity .6s; }
+      .cover { transform-origin: center top; } .closed .scene:hover .cover { transform: none; } .cb { transform: rotateX(180deg); }
+      .opened .cover { transform: rotateX(180deg); opacity: 0; }
       .packslot { width: 140px; height: 224px; bottom: -112px; } .packslot.left { left: calc(50% - 150px); } .packslot.right { left: calc(50% + 10px); }
-      .picktip { bottom: 130px; } .cardwrap { width: min(340px, 78vw, calc((100vh - 260px) * .714)); } .controls .dots { flex-basis: 100%; justify-content: center; } .stagebox { min-height: 0; } .msheet { grid-template-columns: 1fr; padding: 20px 16px; } .x { position: fixed; top: calc(4vh + 10px); right: 30px; z-index: 3; width: 38px; height: 38px; background: rgba(20,14,10,.85); } .msheet .cardwrap { width: min(300px, 100%); margin: 0 auto; }
+      .picktip { bottom: 130px; } .cardwrap { width: min(340px, 78vw, calc((100vh - 260px) * .714)); } .controls .dots { flex-basis: 100%; justify-content: center; } .msheet { grid-template-columns: 1fr; padding: 20px 16px; } .x { position: fixed; top: calc(4vh + 10px); right: 30px; z-index: 3; width: 38px; height: 38px; background: rgba(20,14,10,.85); } .msheet .cardwrap { width: min(300px, 100%); margin: 0 auto; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
@@ -502,15 +506,13 @@
 
     function drawStage() {
       const s = st; if (!s || !$("#ctrl")) return; const total = s.cards.length;
-      const label = { pack: "Tear open", down: "Reveal card", up: s.i === total - 1 ? "Finish" : "Next card" }[s.phase] || "…";
-      const touch = matchMedia("(pointer: coarse)").matches;
-      const hint = (touch ? { pack: "Tap the pack to tear it open", down: "Tap the card to flip it", up: "Read it, then send it to the binder" }
-        : { pack: "Click the pack, or press Enter", down: "Click the card to flip it", up: "Read it, then send it to the binder" })[s.phase] || "";
+      const touch = matchMedia("(pointer: coarse)").matches, tap = touch ? "Tap" : "Click";
+      const last = s.i === total - 1;
+      const hint = s.busy ? "" : { pack: `${tap} the pack to tear it open`, down: `${tap} the card to reveal it`, up: `${tap} the card to add it to the binder${last ? " and finish" : ""}` }[s.phase] || "";
       $("#ctrl").replaceChildren(
         h("div", { class: "dots" }, s.cards.map((_, i) => h("i", { class: i < s.i ? "on" : "" }))),
-        h("button", { class: "btn primary", onclick: advance, disabled: s.busy ? "" : null }, label),
-        h("button", { class: "btn", onclick: openAll }, "Open all"));
-      $("#hint").textContent = hint ? (touch ? hint : hint + " · Esc to skip") : "";
+        h("button", { class: "skip", onclick: openAll }, touch ? "skip all" : "skip all (Esc)"));
+      const hn = $("#hint"); hn.textContent = hint; hn.classList.toggle("on", !!hint);
     }
     function showFaceDown() {
       const s = st, def = s.cards[s.i];
