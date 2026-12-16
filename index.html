@@ -538,7 +538,7 @@
       const hint = s.busy ? "" : { pack: `${tap} the pack to tear it open`, down: `${tap} the card to reveal it`, up: `${tap} the card to add it to the binder${last ? " and finish" : ""}` }[s.phase] || "";
       $("#ctrl").replaceChildren(
         h("div", { class: "dots" }, s.cards.map((_, i) => h("i", { class: i < s.i ? "on" : "" }))),
-        h("button", { class: "skip", onclick: openAll }, touch ? "skip all" : "skip all (Esc)"));
+        h("button", { class: "skip", onclick: skipPack }, touch ? "skip this pack" : "skip this pack (Esc)"));
       const hn = $("#hint"); hn.textContent = hint; hn.classList.toggle("on", !!hint);
     }
     function showFaceDown() {
@@ -553,12 +553,12 @@
       try {
         if (s.phase === "pack") {
           s.slot.querySelector(".pack").classList.add("tearing");
-          await sleep(1000); s.slot.style.visibility = "hidden"; s.slot.onclick = null;
+          await sleep(1000); if (st !== s) return; s.slot.style.visibility = "hidden"; s.slot.onclick = null;
           showFaceDown(); s.phase = "down";
         } else if (s.phase === "down") {
           const def = s.cards[s.i];
           s.wrap.querySelector(".tcg").classList.add("flipped"); if (def.rarity === "holo") s.wrap.classList.add("glow");
-          await sleep(750); s.phase = "up";
+          await sleep(750); if (st !== s) return; s.phase = "up";
         } else if (s.phase === "up") {
           const def = s.cards[s.i], slot = slotOf(def.id);
           slot.scrollIntoView({ block: "center", behavior: "instant" });
@@ -566,7 +566,7 @@
           const a = s.wrap.getBoundingClientRect(), b = slot.getBoundingClientRect();
           const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), sc = b.width / a.width;
           await play(s.wrap, [{ transform: "none" }, { transform: `translate(${dx}px,${dy}px) scale(${sc})` }], { duration: RM ? 1 : 700, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
-          fillSlot(def, true); s.wrap.remove(); s.i++;
+          if (st !== s) return; fillSlot(def, true); s.wrap.remove(); s.i++;
           if (s.i >= s.cards.length) { await finishStage(); return; }
           showFaceDown(); s.phase = "down";
         }
@@ -576,6 +576,13 @@
       const k = st.key; opened[k] = true; save(); st.slot.remove(); st = null;
       stage.classList.remove("on"); stagein.replaceChildren(); scrim.classList.remove("on"); packsEl.classList.remove("staging");
       packsEl.querySelectorAll(".packslot").forEach((s) => s.classList.remove("away")); refresh();
+    }
+    // Skip the pack that is open on stage: fill its cards, leave the other pack sealed.
+    function skipPack() {
+      if (!st) return; const k = st.key;
+      st.slot.remove(); st = null; stage.classList.remove("on"); stagein.replaceChildren(); scrim.classList.remove("on"); packsEl.classList.remove("staging");
+      PACKS[k].cards.forEach((c) => fillSlot(c, false)); opened[k] = true; save();
+      packsEl.querySelectorAll(".packslot").forEach((sl) => sl.classList.remove("away")); refresh();
     }
     function openAll() {
       if (!bookOpen) { openBook(true); }
@@ -632,7 +639,7 @@
     $("#cover").addEventListener("click", () => openBook(false));
 
     addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { if (modal.classList.contains("on")) closeModal(); else if (st) openAll(); return; }
+      if (e.key === "Escape") { if (modal.classList.contains("on")) closeModal(); else if (st) skipPack(); return; }
       if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
         if (!bookOpen && document.activeElement === document.body) { e.preventDefault(); openBook(false); return; }
         if (st && st.phase !== "focusing" && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".controls"))) { e.preventDefault(); advance(); }
