@@ -192,7 +192,7 @@
     .hint.on { opacity: 1; animation: pulse 2s ease-in-out infinite; }
     .skip { border: 0; background: none; color: #b9a98a; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
     .skip:hover { color: var(--gold); }
-    .dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); } .dots i.on { background: var(--gold); }
+    .dots { display: flex; gap: 6px; flex-basis: 100%; justify-content: center; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); } .dots i.on { background: var(--gold); }
     .stagebox { min-height: min(480px, calc(100vh - 230px)); display: grid; place-items: center; }
 
     /* ---------- modal ---------- */
