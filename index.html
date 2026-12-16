@@ -375,8 +375,8 @@
 
     const WORK = [
       { id: "about", name: "Stephen May", type: "Engineer", art: "about", color: "green", rarity: "common",
-        moves: [M("Systems at Dell", "Dell.com and internal tools since 2020", "6 yrs"), M("Bootcamp to senior", "Talent Path contract, Senior in 2026", "2020→26"), M("Home base", "Raleigh, North Carolina", "NC")],
-        tags: [".NET", "Python", "AI agents"], flavor: "Backend by trade, agents by obsession.",
+        moves: [M("Systems at Dell", "Dell.com and internal tools since 2020", "6 yrs"), M("Bootcamp to senior", "Talent Path contract, Senior in 2026", "2020→26"), M("AI Champion", "Taught 30+ engineers to build with AI", "30+")],
+        tags: ["Full stack", "Python", "AI agents"], flavor: "Full stack by trade, agents by obsession.",
         detail: () => [h("h3", {}, "About"), h("p", {}, C.about.lede), C.about.paragraphs.map((t) => h("p", {}, t))] },
       { id: "origin", name: "Origin Story", type: "Education", art: "origin", color: "yellow", rarity: "common",
         moves: [M("B.S. Computer Science", "Kennesaw State, Dean's and President's lists", "2020"), M("Talent Path", "Java and Angular, then .NET and React", "2"), M("Contract to full time", "Six months at Dell, picked from my cohort", "2020")],

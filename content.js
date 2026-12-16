@@ -8,11 +8,11 @@ window.CONTENT = {
   linkedin: "https://linkedin.com/in/stephendmay",
 
   about: {
-    lede: "I build the systems behind Dell.com, and lately the AI sales agent that's now taking real customer calls.",
+    lede: "I'm a senior software engineer at Dell, building across the stack from customer-facing Dell.com apps to internal sales and subscription tools, and lately the AI sales agent that's now taking real customer calls.",
     paragraphs: [
-      "I started at Dell in 2020 through a bootcamp-to-contract program and have built systems for Dell.com and internal Dell tooling since, across the backend and the front end. This year I was picked to build the data foundation for the AI voice agent, which means the pipeline that feeds it Dell's product information and the connections that let it work with Dell's systems.",
+      "Six years in, I've worked on the backend and the front end, and I was promoted to Senior in 2026. This year I was picked to build the data foundation for the AI voice agent, which means the pipeline that feeds it Dell's product information and the connections that let it work with Dell's systems.",
       "Along the way I created an agentic development platform, and leadership asked me to be an AI Champion. I ran a self-led curriculum teaching developers how to build and work with AI, and it spread to 30+ engineers on 5+ teams and cut delivery cycles from two weeks to two or three days. It influenced Dell's company-wide Spec-Driven Development initiative, and I took what I learned and built Northstar, an open source harness for professional-grade software.",
-      "Outside work I'm building Riffle TCG with two friends, a coaching platform for competitive Pokemon players that opens to a public beta in January.",
+      "Outside work I'm building Riffle TCG with two friends, a coaching platform for competitive Pokemon players that opens to a public beta in January. You can read how I got here on the Origin Story card.",
     ],
   },
 
