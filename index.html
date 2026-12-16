@@ -206,7 +206,7 @@
       .rings { display: none; }
       .cover, .cb, .cf { border-radius: 16px; } .closed .scene:hover .cover { transform: none; }
       .opened .pagenav { display: flex; }
-      .pagenav { margin-top: 14px; gap: 0; border-radius: 999px; background: rgba(20,14,10,.6); border: 1px solid rgba(255,230,190,.2); padding: 3px; }
+      .pagenav { margin-bottom: 12px; gap: 0; border-radius: 999px; background: rgba(20,14,10,.6); border: 1px solid rgba(255,230,190,.2); padding: 3px; }
       .pagenav button { border: 0; background: none; padding: 7px 16px; border-radius: 999px; font-size: 12px; letter-spacing: .08em; color: #cdbf9f; }
       .pagenav button.on { background: var(--gold); color: #2b1e16; font-weight: 700; }
       .pagenav button:not(.on) { animation: pulse 1.8s ease-in-out infinite; }
@@ -238,6 +238,7 @@
   </header>
 
   <main class="desk">
+    <nav class="pagenav" id="pagenav" aria-label="Binder pages"><button data-p="work" class="on">‹ Work</button><button data-p="off">Off the clock ›</button></nav>
     <div class="scene" id="scene">
       <div class="book" id="book">
         <div class="half l"><div class="page" id="page-work"></div></div>
@@ -251,7 +252,6 @@
         <div class="rings"><i style="top:14%"></i><i style="top:46%"></i><i style="top:78%"></i></div>
       </div>
     </div>
-    <nav class="pagenav" id="pagenav" aria-label="Binder pages"><button data-p="work" class="on">‹ Work</button><button data-p="off">Off the clock ›</button></nav>
     <div class="caption" id="caption">click the binder to open it</div>
   </main>
 
@@ -630,10 +630,10 @@
       const root = document.documentElement.style, book = $("#book");
       root.setProperty("--barH", $(".bar").offsetHeight + "px");
       if (innerWidth <= 820) {
-        let W = Math.min(440, innerWidth * 0.92); const availH = innerHeight - $(".bar").offsetHeight - 22 - 54 - 150;
-        for (let i = 0; i < 6; i++) {
+        const full = Math.min(440, innerWidth * 0.92), availH = innerHeight - $(".bar").offsetHeight - 22 - 52 - 100; let W = full;
+        for (let i = 0; i < 5; i++) {
           root.setProperty("--W", W + "px"); const hh = book.offsetHeight; if (!hh || hh <= availH) break;
-          const n = Math.max(250, W * availH / hh); if (n >= W - 1) break; W = n;
+          const n = Math.max(full * 0.85, W * availH / hh); if (n >= W - 1) break; W = n;
         }
         return;
       }
