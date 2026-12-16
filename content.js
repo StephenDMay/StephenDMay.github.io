@@ -81,7 +81,7 @@ window.CONTENT = {
       name: "Northstar",
       status: "open source",
       statusColor: "aqua",
-      blurb: "I created an agentic development platform at Dell, and leadership asked me to be an AI Champion. I started a self-led curriculum of 9+ sessions teaching developers how to build and work with AI, and that system went on to influence what became Dell's company-wide Spec-Driven Development initiative. I took what I learned from that and built Northstar, an open source agentic harness for developing professional-grade software. It is a set of Claude Code skills that takes a feature from product vision to a merged pull request, with each step waiting on my approval, plus a decisions log the AI reads before it touches any code so it stays consistent as the project grows.",
+      blurb: "An open source harness for building software with AI coding agents. It is a set of Claude Code skills and a few document habits that take a feature from product vision to a merged pull request, with a human approving each step. Everything points back to the northstar, the product vision doc, so every plan and spec stays tied to what you are actually building. Decisions, roadmaps and bugs live in documents instead of chats, so a team can work asynchronously, with skills for developers, product managers and bug tracking. It also adapts: when the team or the app's plan changes, the harness checks the documents against each other and flags what no longer fits, so it changes with you.",
       pipeline: true,
       tags: ["Claude Code", "Agent skills", "Codex"],
       links: [{ label: "github", href: "https://github.com/StephenDMay/northstar" }],
