@@ -95,7 +95,7 @@ window.CONTENT = {
     },
   ],
 
-  // Off the clock. "new" shows a small badge on the card. Edit the lines freely.
+  // Personal. "new" shows a small badge on the card. Edit the lines freely.
   interests: [
     { name: "Linux", line: "Daily driver on Omarchy and Hyprland, configured the way I like it.", color: "green" },
     { name: "Hardware", line: "Building and tuning my own machines.", color: "orange" },
