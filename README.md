@@ -21,4 +21,6 @@ Cards are defined in `index.html` in the `WORK` list (the Work pack) and built f
 
 ## Deploy
 
-Hosted with GitHub Pages: Settings, Pages, deploy from the `main` branch, root folder. The repo is named `StephenDMay.github.io` so it also serves at https://stephendmay.github.io. The custom domain is stephenmay.dev (set by the `CNAME` file and in Settings, Pages; DNS lives at the registrar).
+Hosted on Vercel (project `portfolio`, a static site with no build step), connected to this repo, so every push to `main` redeploys. The custom domain is https://stephenmay.dev, with DNS managed in Vercel.
+
+GitHub Pages still serves a copy at https://stephendmay.github.io as a fallback.
