@@ -162,7 +162,8 @@
     .pack.tearing .pk-body { animation: unwrap .5s .45s ease-in forwards; }
     @keyframes rip { 30% { transform: rotate(-4deg); } 100% { transform: translate(70px,-130px) rotate(30deg); opacity: 0; } }
     @keyframes unwrap { to { transform: translateY(80px) scale(.9); opacity: 0; } }
-    .picktip { position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); z-index: 26; font-size: 12px; letter-spacing: .14em; color: #f0dca4; background: rgba(20,14,10,.78); padding: 4px 14px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity .5s; white-space: nowrap; }
+    .picktip { position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); z-index: 26; font-size: 12px; letter-spacing: .14em; color: #f0dca4; background: rgba(20,14,10,.78); padding: 5px 16px 3px; border-radius: 14px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .5s; white-space: nowrap; }
+    .picktip .dn { display: block; font-size: 16px; line-height: 1; margin-top: 2px; color: var(--gold); }
     .picktip.on { opacity: 1; animation: pulse 2s ease-in-out infinite; }
 
     /* ---------- stage ---------- */
@@ -213,12 +214,11 @@
       .bar .l { justify-content: space-between; } .bar .l .resetm { display: inline-block; padding: 3px 4px; font-size: 12px; color: #b9a98a; }
       .bar .r .btn.primary { flex: 1.6 1 auto; } .bar .ar, .bar .replay { display: none; }
       .packslot { width: 140px; height: 224px; bottom: -112px; } .packslot.left { left: calc(50% - 150px); } .packslot.right { left: calc(50% + 10px); }
-      .picktip { bottom: 130px; } .cardwrap { width: min(340px, 78vw, calc((100vh - 260px) * .714)); }
+      .picktip { bottom: 124px; font-size: 11px; letter-spacing: .06em; } .cardwrap { width: min(340px, 78vw, calc((100vh - 260px) * .714)); }
       .controls .dots { flex-basis: 100%; justify-content: center; }
       .msheet { grid-template-columns: 1fr; padding: 20px 16px; } .msheet .cardwrap { width: min(300px, 100%); margin: 0 auto; }
       .x { position: fixed; top: calc(4vh + 10px); right: 30px; z-index: 3; width: 38px; height: 38px; background: rgba(20,14,10,.85); }
     }
-    @media (max-width: 820px) and (max-height: 700px) { .picktip { display: none; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -254,7 +254,7 @@
     <div class="caption" id="caption">click the binder to open it</div>
   </main>
 
-  <div class="picktip" id="picktip">pick a pack to open</div>
+  <div class="picktip" id="picktip">Open a pack to learn more about me!<span class="dn">↓</span></div>
   <div class="packs" id="packs"></div>
   <div class="scrim" id="scrim"></div>
   <div class="stage" id="stage" role="dialog" aria-label="Pack opening"><div class="stage-in" id="stagein"></div></div>
