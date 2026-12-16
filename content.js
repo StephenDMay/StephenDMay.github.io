@@ -131,12 +131,18 @@ window.CONTENT = {
         "Hearth, a custom UI addon I'm building for World of Warcraft.",
         "Omarchy customizations tuned and synced across my machines.",
       ] },
+    { name: "Building", line: "It helps to be handy with a tool or two.", color: "orange",
+      story: ["It helps to be handy with a tool or two, and I like being able to make and fix things with my own hands."] },
     { name: "Practical software", line: "I like tools that do one useful thing well.", color: "blue" },
     { name: "Practical AI", line: "AI that does real work for real people, not demos.", color: "purple" },
-    { name: "Self-sustainability", line: "Growing, fixing and making things myself when I can.", color: "green" },
-    { name: "Reading", line: "Always partway through a book or two.", color: "orange" },
-    { name: "Gaming", line: "PC rigs, Pokemon TCG, and the occasional ARPG grind.", color: "red" },
-  ],
+    { name: "Farming", line: "A garden with my family, growing sustainable food and flowers.", color: "green",
+      story: ["My wife and family and I are working on a garden to start growing sustainable food and flowers. It is the same idea as the rest of this section, owning more of what I use, just with dirt instead of software."] },
+    { name: "Hobbyist", line: "Fiction, games that respect my time, and anything that works the brain.", color: "red",
+      story: [
+        "I read a lot of fiction, from literary classics to sci-fi and fantasy. Current favorites are Siddhartha, The Metamorphosis and the Red Rising trilogy.",
+        "I'm a long-time gamer with a lot of titles under my belt, and these days I look for games that respect my time. I love competitive card games, which you can see in Riffle, and really any game that gives my brain a workout.",
+      ],
+      points: ["Favorite reads: Siddhartha, The Metamorphosis and the Red Rising trilogy.", "Competitive card games and puzzly games that make me think."] },  ],
 
   // btop-style process list. status: run | learn | sleep
   skills: [
