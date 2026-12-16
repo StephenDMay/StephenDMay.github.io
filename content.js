@@ -24,7 +24,7 @@ window.CONTENT = {
       points: [
         "Selected to build the data foundation for an AI sales voice agent that's now live and taking real customer calls. I built the pipeline that gathers Dell product information and turns it into something the agent can answer from, plus the connections that let it work with Dell's systems.",
         "Created an agentic development platform and was asked by leadership to be an AI Champion. It spread to 30+ engineers across 5+ teams, taking delivery cycles from two weeks to two or three days.",
-        "Ran a self-led curriculum of 9+ recorded sessions teaching developers to build and work with AI, which grew from team demos to 30+ attendees across global offices.",
+        "Ran a self-led curriculum of 9 recorded, hour-long sessions teaching developers to build and work with AI, reaching 30+ weekly attendees across global offices. The department I trained scored 88 on an internal survey asking whether AI makes people more productive, against 81 for the organization and 74 for the company.",
       ],
       tags: ["AI voice agent", "Python", "Neo4j", "MCP", "Claude Code"],
     },
