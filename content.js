@@ -98,7 +98,11 @@ window.CONTENT = {
 
   // Casual. "new" shows a small badge on the card. Edit the lines freely.
   interests: [
-    { name: "Linux", line: "Daily driver on Omarchy and Hyprland, configured the way I like it.", color: "green" },
+    { name: "Linux", line: "My daily driver is Omarchy, and Linux feels like the OS built for the agentic era.", color: "green",
+      story: [
+        "Working with AI early on in 2025, it was clear to me that a shift was happening and the barrier to technology was lowering. My initial love for Claude Code in the terminal led me to Linux, which feels like the OS that was built for the agentic era.",
+        "Behind Linux is the philosophy that you own the software, and it has shaped my relationship with tech as a whole. I use Omarchy as my daily driver, and it has amplified my productivity and creativity. You can see that philosophy in a lot of the other cards in this section too.",
+      ] },
     { name: "Hardware", line: "Building and tuning my own machines.", color: "orange" },
     { name: "Networking", line: "My newest rabbit hole, mostly through my home lab.", color: "aqua", isNew: true },
     { name: "Tinkering", line: "If it can be taken apart or scripted, I'm in.", color: "yellow" },
