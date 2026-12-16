@@ -155,7 +155,13 @@
     .pk-body::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 260% 100%; animation: sheen 3.4s ease-in-out infinite; }
     .pk-body .em { font-size: 54px; line-height: 1; margin-bottom: 8px; }
     .pk-body { container-type: inline-size; }
-    .pk-body h3 { margin: 0; font-size: min(21px, calc(100cqw / 9.6)); letter-spacing: .14em; line-height: 1.15; }
+    .pk-body { place-items: stretch center; padding-top: 16px; }
+    .pk-body > div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding-bottom: 4px; }
+    .pk-body .em { order: 2; margin: auto 0 !important; } .pk-body h3 { order: 1; } .pk-body p { order: 3; } .pk-body small { order: 4; margin-top: 8px !important; }
+    .pk-body { place-items: stretch center; padding-top: 16px; }
+    .pk-body > div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding-bottom: 4px; }
+    .pk-body .em { order: 2; margin: auto 0 !important; } .pk-body h3 { order: 1; } .pk-body p { order: 3; } .pk-body small { order: 4; margin-top: 8px !important; }
+    .pk-body h3 { margin: 0; font-size: min(28px, calc(100cqw / 5)); letter-spacing: .14em; line-height: 1.15; }
     .pk-body p { margin: 6px 0 0; font-size: 11px; letter-spacing: .12em; opacity: .85; }
     .pk-body small { display: block; margin-top: 14px; font-size: 9px; letter-spacing: .3em; opacity: .7; }
     .theme-work .pk-body { background: linear-gradient(160deg, #36457a, #1c2347 55%, #4a3a7d); color: #f3e6bd; }
@@ -416,13 +422,13 @@
     const RARE = new Set(["Linux", "Networking", "Self-sustainability"]);
     const OFF = C.interests.map((i) => ({
       id: "i-" + i.name, name: i.name, type: IG[i.name][0], art: IG[i.name][1], color: i.color, rarity: RARE.has(i.name) ? "rare" : "common", plain: true,
-      isNew: !!i.isNew, moves: [M("", i.line, "")], tags: IG[i.name][2], flavor: i.isNew ? "Newest rabbit hole." : "Personal.",
-      detail: () => [h("div", { class: "muted" }, "Personal"), h("h3", {}, i.name), h("p", {}, i.line), tagsEl(IG[i.name][2])],
+      isNew: !!i.isNew, moves: [M("", i.line, "")], tags: IG[i.name][2], flavor: i.isNew ? "Newest rabbit hole." : "Casual.",
+      detail: () => [h("div", { class: "muted" }, "Casual"), h("h3", {}, i.name), h("p", {}, i.line), tagsEl(IG[i.name][2])],
     }));
 
     const PACKS = {
-      work: { title: "Professional", sub: WORK.length + " cards", theme: "theme-work", em: "◆", side: "left", cards: WORK },
-      off: { title: "Personal", sub: OFF.length + " cards", theme: "theme-off", em: "✺", side: "right", cards: OFF },
+      work: { title: "Career", sub: WORK.length + " cards", theme: "theme-work", em: "◆", side: "left", cards: WORK },
+      off: { title: "Casual", sub: OFF.length + " cards", theme: "theme-off", em: "✺", side: "right", cards: OFF },
     };
     let n = 0; for (const k of Object.keys(PACKS)) PACKS[k].cards.forEach((c) => { c.no = ++n; c.pack = k; });
     const TOTAL = n, ALL = [...WORK, ...OFF];
@@ -456,8 +462,8 @@
     function buildPages() {
       for (const [k, p] of Object.entries(PACKS)) {
         const page = $(k === "work" ? "#page-work" : "#page-off");
-        page.replaceChildren(h("h2", {}, ...(k === "work" ? [h("span", { class: "sp" }), h("span", { class: "ttl" }, p.title), h("button", { class: "turn fwd", "aria-label": "Turn to Personal", onclick: () => setPage("off") }, "Personal ›"), CT()]
-          : [h("button", { class: "turn back", "aria-label": "Back to Professional", onclick: () => setPage("work") }, "‹ Professional"), h("span", { class: "ttl" }, p.title), h("span", { class: "sp" }), CT()])),
+        page.replaceChildren(h("h2", {}, ...(k === "work" ? [h("span", { class: "sp" }), h("span", { class: "ttl" }, p.title), h("button", { class: "turn fwd", "aria-label": "Turn to Casual", onclick: () => setPage("off") }, "Casual ›"), CT()]
+          : [h("button", { class: "turn back", "aria-label": "Back to Career", onclick: () => setPage("work") }, "‹ Career"), h("span", { class: "ttl" }, p.title), h("span", { class: "sp" }), CT()])),
           h("div", { class: "slots" }, p.cards.map((c) => h("div", { class: "slot", "data-slot": c.id }, h("span", { class: "num" }, String(c.no).padStart(2, "0"))))));
       }
     }
