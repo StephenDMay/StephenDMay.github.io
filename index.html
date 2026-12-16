@@ -164,6 +164,8 @@
     @keyframes unwrap { to { transform: translateY(80px) scale(.9); opacity: 0; } }
     .picktip { position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); z-index: 26; font-size: 12px; letter-spacing: .14em; color: #f0dca4; background: rgba(20,14,10,.78); padding: 5px 16px 3px; border-radius: 14px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .5s; white-space: nowrap; }
     .picktip .dn { display: block; font-size: 16px; line-height: 1; margin-top: 2px; color: var(--gold); }
+    .ctip { font-size: 10.5px; letter-spacing: .06em; text-transform: none; color: #8f8670; opacity: 0; transition: opacity .5s; white-space: nowrap; }
+    .tipon .ctip { opacity: 1; } #page-off .ctip { display: none; }
     .picktip.on { opacity: 1; animation: pulse 2s ease-in-out infinite; }
 
     /* ---------- stage ---------- */
@@ -212,6 +214,7 @@
       .bar .l { justify-content: space-between; } .bar .l .resetm { display: inline-block; padding: 3px 4px; font-size: 12px; color: #b9a98a; }
       .bar .r .btn.primary { flex: 1.6 1 auto; } .bar .ar, .bar .replay { display: none; }
       .packslot { width: 140px; height: 224px; bottom: -112px; } .packslot.left { left: calc(50% - 150px); } .packslot.right { left: calc(50% + 10px); }
+      #page-off .ctip { display: block; } .page h2 > .ctip { grid-column: 1 / -1; text-align: center; margin-top: 5px; }
       .picktip { bottom: 124px; font-size: 11px; letter-spacing: .06em; } .cardwrap { width: min(340px, 78vw, calc((100vh - 260px) * .714)); }
       .controls .dots { flex-basis: 100%; justify-content: center; }
       .msheet { grid-template-columns: 1fr; padding: 20px 16px; } .msheet .cardwrap { width: min(300px, 100%); margin: 0 auto; }
@@ -445,11 +448,12 @@
     const stage = $("#stage"), stagein = $("#stagein"), scrim = $("#scrim"), packsEl = $("#packs"), picktip = $("#picktip");
     let st = null, bookOpen = false;
 
+    const CT = () => h("span", { class: "ctip" }, (matchMedia("(pointer: coarse)").matches ? "Tap" : "Click") + " a card for more info");
     function buildPages() {
       for (const [k, p] of Object.entries(PACKS)) {
         const page = $(k === "work" ? "#page-work" : "#page-off");
-        page.replaceChildren(h("h2", {}, ...(k === "work" ? [h("span", { class: "sp" }), h("span", { class: "ttl" }, p.title), h("button", { class: "turn fwd", "aria-label": "Turn to Off the clock", onclick: () => setPage("off") }, "Off the clock ›")]
-          : [h("button", { class: "turn back", "aria-label": "Back to Work", onclick: () => setPage("work") }, "‹ Work"), h("span", { class: "ttl" }, p.title), h("span", { class: "sp" })])),
+        page.replaceChildren(h("h2", {}, ...(k === "work" ? [h("span", { class: "sp" }), h("span", { class: "ttl" }, p.title), h("button", { class: "turn fwd", "aria-label": "Turn to Off the clock", onclick: () => setPage("off") }, "Off the clock ›"), CT()]
+          : [h("button", { class: "turn back", "aria-label": "Back to Work", onclick: () => setPage("work") }, "‹ Work"), h("span", { class: "ttl" }, p.title), h("span", { class: "sp" }), CT()])),
           h("div", { class: "slots" }, p.cards.map((c) => h("div", { class: "slot", "data-slot": c.id }, h("span", { class: "num" }, String(c.no).padStart(2, "0"))))));
       }
     }
@@ -474,7 +478,9 @@
       const pending = Object.keys(PACKS).some((k) => !opened[k]);
       picktip.classList.toggle("on", bookOpen && !st && pending);
       const oa = $("#openall"); if (oa) oa.hidden = !pending;
+      document.body.classList.toggle("tipon", bookOpen && !st && have > 0 && !tipSeen);
     }
+    let tipSeen = false;
 
     // ------------------------------------------------ packs
     function mountPacks() {
@@ -578,7 +584,7 @@
     }
     const modal = $("#modal"), msheet = $("#msheet"); let lastFocus = null;
     function openModal(def) {
-      lastFocus = document.activeElement;
+      lastFocus = document.activeElement; tipSeen = true; refresh();
       const wrap = h("div", { class: "cardwrap" }, cardEl(def, { flipped: true })); attachTilt(wrap);
       msheet.style.setProperty("--ac", `var(--${def.color})`);
       msheet.replaceChildren(h("button", { class: "x", "aria-label": "Close", onclick: closeModal }, "✕"), wrap, h("div", {}, def.detail()));
