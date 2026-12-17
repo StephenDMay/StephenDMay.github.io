@@ -431,13 +431,13 @@
     const RARE = new Set(["Linux", "Networking", "Farming"]);
     const OFF = C.interests.map((i) => ({
       id: "i-" + i.name, name: i.name, type: IG[i.name][0], art: IG[i.name][1], color: i.color, rarity: RARE.has(i.name) ? "rare" : "common", plain: true,
-      isNew: !!i.isNew, moves: [M("", i.line, "")], tags: IG[i.name][2], flavor: i.isNew ? "Newest rabbit hole." : "Casual.",
-      detail: () => [h("div", { class: "muted" }, "Casual"), h("h3", {}, i.name), ...(i.story ? i.story.map((t) => h("p", {}, t)) : [h("p", {}, i.line)]), i.points ? h("ul", {}, i.points.map((t) => h("li", {}, t))) : null, tagsEl(IG[i.name][2])],
+      isNew: !!i.isNew, moves: [M("", i.line, "")], tags: IG[i.name][2], flavor: i.flavor || (i.isNew ? "Newest rabbit hole." : ""),
+      detail: () => [h("div", { class: "muted" }, "Persona"), h("h3", {}, i.name), ...(i.story ? i.story.map((t) => h("p", {}, t)) : [h("p", {}, i.line)]), i.points ? h("ul", {}, i.points.map((t) => h("li", {}, t))) : null, tagsEl(IG[i.name][2])],
     }));
 
     const PACKS = {
       work: { title: "Career", sub: WORK.length + " cards", theme: "theme-work", em: "◆", side: "left", cards: WORK },
-      off: { title: "Casual", sub: OFF.length + " cards", theme: "theme-off", em: "✺", side: "right", cards: OFF },
+      off: { title: "Persona", sub: OFF.length + " cards", theme: "theme-off", em: "✺", side: "right", cards: OFF },
     };
     let n = 0; for (const k of Object.keys(PACKS)) PACKS[k].cards.forEach((c) => { c.no = ++n; c.pack = k; });
     const TOTAL = n, ALL = [...WORK, ...OFF];
@@ -471,7 +471,7 @@
     function buildPages() {
       for (const [k, p] of Object.entries(PACKS)) {
         const page = $(k === "work" ? "#page-work" : "#page-off");
-        page.replaceChildren(h("h2", {}, ...(k === "work" ? [h("span", { class: "sp" }), h("span", { class: "ttl" }, p.title), h("button", { class: "turn fwd", "aria-label": "Turn to Casual", onclick: () => setPage("off") }, "Casual ›"), CT()]
+        page.replaceChildren(h("h2", {}, ...(k === "work" ? [h("span", { class: "sp" }), h("span", { class: "ttl" }, p.title), h("button", { class: "turn fwd", "aria-label": "Turn to Persona", onclick: () => setPage("off") }, "Persona ›"), CT()]
           : [h("button", { class: "turn back", "aria-label": "Back to Career", onclick: () => setPage("work") }, "‹ Career"), h("span", { class: "ttl" }, p.title), h("span", { class: "sp" }), CT()])),
           h("div", { class: "slots" }, p.cards.map((c) => h("div", { class: "slot", "data-slot": c.id }, h("span", { class: "num" }, String(c.no).padStart(2, "0"))))));
       }

@@ -96,14 +96,14 @@ window.CONTENT = {
     },
   ],
 
-  // Casual. "new" shows a small badge on the card. Edit the lines freely.
+  // Persona. "new" shows a small badge on the card. Edit the lines freely.
   interests: [
-    { name: "Linux", line: "My daily driver is Omarchy, and Linux feels like the OS built for the agentic era.", color: "green",
+    { name: "Linux", flavor: "You own the software.", line: "My daily driver is Omarchy, and Linux feels like the OS built for the agentic era.", color: "green",
       story: [
         "Working with AI early on in 2025, it was clear to me that a shift was happening and the barrier to technology was lowering. My initial love for Claude Code in the terminal led me to Linux, which feels like the OS that was built for the agentic era.",
         "Behind Linux is the philosophy that you own the software, and it has shaped my relationship with tech as a whole. I use Omarchy as my daily driver, and it has amplified my productivity and creativity. You can see that philosophy in a lot of the other cards in this section too.",
       ] },
-    { name: "Hardware", line: "AI pulled me deeper into how computers work, not further away from it.", color: "orange",
+    { name: "Hardware", flavor: "Deeper, not further away.", line: "AI pulled me deeper into how computers work, not further away from it.", color: "orange",
       story: [
         "Many people say AI abstracts us away from the inner workings of technology. I found the opposite to be true. AI has revived my interest in hardware and is pushing me deeper into understanding how computers actually work. Hardware, tinkering and building a home network so I can use AI in my own personal way are all starting to converge.",
         "Linux let me work with hardware more directly, and now I have a growing appetite to choose and use new and old hardware alike. The possibilities are endless when you pair an agent with something like a Raspberry Pi.",
@@ -122,7 +122,7 @@ window.CONTENT = {
         "Sharing my Omarchy customizations across all of my systems with Syncthing.",
         "Rebuilding my home network so all of it runs on gear I own and control.",
       ] },
-    { name: "Tinkering", line: "If it can be taken apart or scripted, I'm in.", color: "yellow",
+    { name: "Tinkering", flavor: "Make it mine.", line: "If it can be taken apart or scripted, I'm in.", color: "yellow",
       story: [
         "Tinkering is where hardware, Linux and AI come together. I like building small things that make my setup mine, and now an agent can help me build them faster.",
       ],
@@ -131,13 +131,13 @@ window.CONTENT = {
         "Hearth, a custom UI addon I'm building for World of Warcraft.",
         "Omarchy customizations tuned and synced across my machines.",
       ] },
-    { name: "Building", line: "It helps to be handy with a tool or two.", color: "orange",
+    { name: "Building", flavor: "Handy with a tool or two.", line: "It helps to be handy with a tool or two.", color: "orange",
       story: ["It helps to be handy with a tool or two, and I like being able to make and fix things with my own hands."] },
-    { name: "Practical software", line: "I like tools that do one useful thing well.", color: "blue" },
-    { name: "Practical AI", line: "AI that does real work for real people, not demos.", color: "purple" },
-    { name: "Farming", line: "A garden with my family, growing sustainable food and flowers.", color: "green",
+    { name: "Practical software", flavor: "One useful thing, done well.", line: "I like tools that do one useful thing well.", color: "blue" },
+    { name: "Practical AI", flavor: "Real work, not demos.", line: "AI that does real work for real people, not demos.", color: "purple" },
+    { name: "Farming", flavor: "Growing it with family.", line: "A garden with my family, growing sustainable food and flowers.", color: "green",
       story: ["My wife and family and I are working on a garden to start growing sustainable food and flowers. It is the same idea as the rest of this section, owning more of what I use, just with dirt instead of software."] },
-    { name: "Hobbyist", line: "Fiction, games that respect my time, and anything that works the brain.", color: "red",
+    { name: "Hobbyist", flavor: "Respect my time, work my brain.", line: "Fiction, games that respect my time, and anything that works the brain.", color: "red",
       story: [
         "I read a lot of fiction, from literary classics to sci-fi and fantasy. Current favorites are Siddhartha, The Metamorphosis and the Red Rising trilogy.",
         "I'm a long-time gamer with a lot of titles under my belt, and these days I look for games that respect my time. I love competitive card games, which you can see in Riffle, and really any game that gives my brain a workout.",

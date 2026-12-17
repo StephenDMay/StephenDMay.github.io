@@ -17,7 +17,7 @@ Then open http://localhost:8765. The binder remembers that you've opened the pac
 
 ## Editing cards
 
-Cards are defined in `index.html` in the `WORK` list (the Career pack) and built from `interests` in `content.js` (the Casual pack). Each card has a name, type, rarity (`common`, `rare` or `holo`), three "moves", tags, flavor text and an `art` key that points to an SVG scene in the `ART` object.
+Cards are defined in `index.html` in the `WORK` list (the Career pack) and built from `interests` in `content.js` (the Persona pack). Each card has a name, type, rarity (`common`, `rare` or `holo`), three "moves", tags, flavor text and an `art` key that points to an SVG scene in the `ART` object.
 
 ## Deploy
 
