@@ -150,7 +150,7 @@ window.CONTENT = {
       ] },
     { name: "Farming", flavor: "Patience pays off.", line: "A garden with my family, growing sustainable food and flowers.", color: "green",
       story: [
-        "My wife and I, along with our family, are working on a garden to start growing sustainable food and flowers. Farming takes planning and patience, and the payoff is long term, so it rewards perseverance in a way that not much else does.",
+        "My wife and kids and I are working on a garden to start growing sustainable food and flowers. Farming takes planning and patience, and the payoff is long term, so it rewards perseverance in a way that not much else does.",
       ] },
     { name: "Hobbyist", flavor: "Respect my time, work my brain.", line: "Fiction, games that respect my time, and anything that works the brain.", color: "red",
       story: [
