@@ -148,6 +148,16 @@ window.CONTENT = {
         "I believe strongly that AI can make us better at the things we strive to do, but only when it's used with the right intent. Working with an agent like a coworker can propel what one person is capable of, remove barriers that once felt insurmountable, and unlock potential in a lot of people. They just need to know how to use it right.",
         "Northstar and the other systems I build are made with this philosophy in mind: augment, not automate. If a system I built makes you feel more powerful and capable, that's a win in my book.",
       ] },
+    { name: "Always Learning", flavor: "Fundamentals don't fade.", line: "Practicing C# and Go in structured sessions, with AI as the tutor.", color: "aqua",
+      story: [
+        "Working alongside AI-assisted development, I don't want my fundamentals to fade, so I keep practicing them on purpose. I run my own sessions with Claude inside my knowledge base, and I track progress there like a curriculum.",
+        "Sessions rotate between new material, deep dives, recaps, applied problems and code review, so it never turns into passive reading.",
+      ],
+      points: [
+        "C#: collections and LINQ, with timed mock-interview style problems.",
+        "Go: the Tour of Go through basics, types and interfaces, with generics and concurrency next.",
+        "A session rotation and progress log that lives in my knowledge base.",
+      ] },
     { name: "Farming", flavor: "Patience pays off.", line: "A garden with my family, growing sustainable food and flowers.", color: "green",
       story: [
         "My wife and kids and I are working on a garden to start growing sustainable food and flowers. Farming takes planning and patience, and the payoff is long term, so it rewards perseverance in a way that not much else does.",
